@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ARMYRANG</title>
+  <script src="/socket.io/socket.io.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #120018;
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      padding: 15px;
+      background: #1d002d;
+      border-bottom: 2px solid #a64dff;
+    }
+
+    button {
+      padding: 10px;
+      margin: 6px;
+      background: #a64dff;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #board {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>💜 ARMYRANG Multiplayer Quiz</h2>
+</header>
+
+<h3>Who is BTS leader?</h3>
+
+<button onclick="send(true)">RM</button>
+<button onclick="send(false)">Jin</button>
+<button onclick="send(false)">V</button>
+
+<h3>🏆 Live Scores</h3>
+<div id="board"></div>
+
+<script>
+const socket = io();
+
+function send(correct) {
+  socket.emit("answer", correct);
+}
+
+socket.on("update", (data) => {
+  let html = "";
+
+  for (let id in data) {
+    html += `<p>${id.slice(0,5)} : ${data[id]}</p>`;
+  }
+
+  document.getElementById("board").innerHTML = html;
+});
+</script>
+
+</body>
+</html>
